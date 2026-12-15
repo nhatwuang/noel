@@ -1,0 +1,218 @@
+:root{--ink:#fbf1d9;--gold:#f6c85f;--glass:rgba(9,18,48,.55);--serif:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#06102a;color:var(--ink);font-family:var(--serif);overflow:hidden}
+canvas#w{display:block;position:fixed;inset:0;touch-action:none}
+#intro{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 85%,#3a2f55 0,#14224d 40%,#06102a 80%);transition:opacity 1.2s,transform 1.2s}
+#intro.out{opacity:0;transform:scale(1.15);pointer-events:none}
+#sn{position:absolute;inset:0;width:100%;height:100%}
+#intro>*:not(canvas){position:relative}
+.halo{position:absolute!important;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,rgba(246,200,95,.35),transparent 65%);animation:br 5s infinite alternate}
+@keyframes br{to{transform:scale(1.2);opacity:.6}}
+#intro h1{font-weight:300;font-style:italic;font-size:clamp(34px,8vw,84px);line-height:1.05;margin:0 0 14px;text-shadow:0 0 30px rgba(246,200,95,.6);animation:f 3s both;max-width:14em}
+#intro p{font-size:clamp(18px,3vw,26px);opacity:.85;margin:0 0 40px;animation:f 3s 1s both;letter-spacing:.04em}
+@keyframes f{from{opacity:0;filter:blur(10px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+button{font:inherit;color:inherit;cursor:pointer}
+#enter{padding:14px 38px;border-radius:50px;border:1px solid var(--gold);background:linear-gradient(#f6c85f33,#f6c85f11);font-size:22px;letter-spacing:.06em;box-shadow:0 0 30px rgba(246,200,95,.55),inset 0 0 18px rgba(246,200,95,.25);animation:f 3s 2s both,pl 2.6s 5s infinite}
+@keyframes pl{50%{box-shadow:0 0 55px rgba(246,200,95,.9),inset 0 0 24px rgba(246,200,95,.4)}}
+#ui{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));display:none;gap:8px;z-index:10;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:86vw}
+#ui button{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,200,95,.35);background:var(--glass);font-size:20px;backdrop-filter:blur(8px);transition:.25s}
+#ui button:hover{background:rgba(246,200,95,.28);box-shadow:0 0 18px rgba(246,200,95,.5)}
+#ui button::after{content:attr(data-tip);position:absolute;top:50px;right:0;white-space:nowrap;font-size:15px;background:rgba(0,0,0,.7);padding:3px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:.2s}
+#ui button:hover::after{opacity:1}
+#vol{width:84px;accent-color:#f6c85f}
+#hint{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);font-style:italic;font-size:19px;text-shadow:0 0 10px #000;opacity:0;transition:opacity 2s;pointer-events:none;z-index:5;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(3,6,20,.7);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.on{display:flex}
+.paper{position:relative;background:radial-gradient(circle at 50% 0,#fffaf0,#f6ead0);color:#3b2a1d;max-width:480px;width:100%;max-height:90vh;overflow:auto;padding:44px 34px 34px;border-radius:4px;text-align:center;line-height:1.55;font-size:21px;box-shadow:0 0 80px rgba(246,200,95,.4);animation:o .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:top;outline:3px solid #9b2c2c;outline-offset:-12px;border:1px solid #c9a24a}
+@keyframes o{from{transform:perspective(900px) rotateX(-85deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
+.paper h2{margin:6px 0 14px;font-weight:500;font-style:italic;color:#9b2c2c;font-size:34px}
+.paper p{margin:12px 0}.orn{color:#2d6a3e;font-size:22px;letter-spacing:.5em}.x{position:absolute;right:20px;top:14px;border:0;background:none;font-size:30px;color:#9b2c2c;z-index:2}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+
+
+
+/* ===== CHRISTMAS LETTER MODAL ===== */
+
+#pv.modal{z-index:1000;background:rgba(4,12,24,.84);backdrop-filter:blur(12px)}
+#pv.modal.on{animation:letterBackdrop .45s ease both}
+
+/* Khung thiệp: luôn nằm gọn trong màn hình */
+#pcard{
+    --lh:30px;
+    position:relative;
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    width:min(540px,94vw);
+    max-height:92vh;
+    max-height:92dvh;
+    overflow:hidden;
+    padding:26px 26px 18px;
+    border:2px solid #c9a45c;
+    border-radius:12px;
+    background:radial-gradient(ellipse at top,#fffdf4,#f7edda 75%,#eee0c3);
+    color:#493321;
+    box-shadow:
+        inset 0 0 0 6px #f7edda,
+        inset 0 0 0 7px rgba(201,164,92,.7),
+        0 0 0 6px rgba(201,164,92,.15),
+        0 20px 80px rgba(0,0,0,.5),
+        0 0 45px rgba(255,210,120,.2);
+    transform-origin:center;
+}
+
+#pcard::before{
+    content:"✦  MERRY CHRISTMAS  ✦";
+    flex:none;
+    display:block;
+    margin:0 0 12px;
+    color:#a52d32;
+    font-family:Georgia,serif;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:4px;
+    text-align:center;
+}
+
+/* Ảnh kỷ niệm: khung trắng, tự thu nhỏ nếu thiếu chỗ */
+#pcard #pi{
+    flex:0 1 auto;
+    min-height:0;
+    display:block;
+    width:auto;
+    max-width:min(260px,75%);
+    max-height:34vh;
+    max-height:34dvh;
+    margin:0 auto 14px;
+    object-fit:cover;
+    padding:9px 9px 24px;
+    background:#fffdf5;
+    border:1px solid #d7c49d;
+    box-shadow:0 7px 22px rgba(67,43,20,.25);
+    transform:rotate(-1deg);
+    animation:photoAppear .8s .3s both;
+    transition:filter .35s;
+}
+#pcard #pi.swap{filter:blur(8px) brightness(1.5)}
+
+/* Lời chúc: vừa khung, nền kẻ dòng nhẹ, tự xuống dòng */
+#pcard #pc{
+    flex:1 1 auto;
+    min-height:0;
+    box-sizing:border-box;
+    display:grid;
+    align-content:start;
+    overflow-y:auto;
+    padding:0 12px;
+    border-top:1px solid #d8c39c;
+    background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--lh) - 1px),rgba(166,139,99,.2) var(--lh));
+    background-attachment:local;
+    color:#493321;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:16px;
+    line-height:var(--lh);
+    text-align:left;
+}
+#pcard #pc .ghost,
+#pcard #pc .typed{
+    grid-area:1/1;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+#pcard #pc .ghost{visibility:hidden}
+#pcard #pc .typed.typing::after{
+    content:"▍";
+    color:#a52d32;
+    animation:caretBlink .8s steps(1) infinite;
+}
+
+#pcard::after{
+    content:"❄  ✦  ❄";
+    flex:none;
+    display:block;
+    padding-top:8px;
+    color:#a52d32;
+    font-size:18px;
+    text-align:center;
+    letter-spacing:8px;
+}
+
+#pcard .x{
+    position:absolute;
+    top:8px;
+    right:15px;
+    z-index:5;
+    border:0;
+    background:transparent;
+    color:#a52d32;
+    font-size:30px;
+    transition:transform .25s,color .25s;
+}
+#pcard .x:hover{color:#d33c3c;transform:rotate(90deg) scale(1.15)}
+
+@keyframes letterBackdrop{from{opacity:0}to{opacity:1}}
+@keyframes letterOpen{
+    from{opacity:0;transform:perspective(1000px) rotateX(-18deg) translateY(35px) scale(.88)}
+    to{opacity:1;transform:perspective(1000px) rotateX(0) translateY(0) scale(1)}
+}
+@keyframes photoAppear{
+    from{opacity:0;transform:translateY(15px) rotate(-5deg) scale(.92)}
+    to{opacity:1;transform:translateY(0) rotate(-1deg) scale(1)}
+}
+@keyframes caretBlink{50%{opacity:0}}
+
+/* Điện thoại */
+@media (max-width:600px){
+    #pcard{--lh:26px;width:92vw;padding:22px 12px 14px}
+    #pcard::before{font-size:11px;letter-spacing:3px;margin-bottom:8px}
+    #pcard #pi{max-width:52%;max-height:26vh;max-height:26dvh;margin-bottom:10px;padding:6px 6px 16px}
+    #pcard #pc{padding:0 6px;font-size:14px}
+    #pcard::after{font-size:15px;padding-top:6px}
+}
+
+@media (prefers-reduced-motion:reduce){
+    #pv.modal.on,#pcard,#pcard *{animation:none!important}
+}
+
+
+/* ===== THIỆP RIÊNG CHO KHÁNH NHI ===== */
+#pdots{flex:none;display:flex;justify-content:center;gap:8px;padding-top:6px}
+#pdots:empty{display:none}
+#pdots i{width:7px;height:7px;border-radius:50%;background:rgba(179,36,63,.25);transition:.3s}
+#pdots i.on{background:#b3243f;transform:scale(1.35)}
+
+#pv.special #pcard{
+    border:3px solid #d4a64a;
+    background:radial-gradient(ellipse at top,#fff8f5,#fde6e4 70%,#f6cfcf);
+    box-shadow:
+        inset 0 0 0 6px #fde6e4,
+        inset 0 0 0 8px rgba(212,166,74,.9),
+        0 0 0 6px rgba(212,166,74,.2),
+        0 20px 80px rgba(0,0,0,.5),
+        0 0 70px rgba(255,150,175,.4);
+}
+#pv.special #pcard::before{content:"✦  DÀNH RIÊNG CHO KHÁNH NHI  ✦";color:#b3243f}
+#pv.special #pcard::after{content:"♥  ❄  ♥";color:#b3243f}
+#pv.special #pcard #pi{border-color:#ecc3c3;background:#fffafa}
+#pv.special #pcard #pc{
+    border-top-color:#e7b8b8;
+    background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--lh) - 1px),rgba(200,120,135,.22) var(--lh));
+    color:#5a2a2e;
+}
+#pv.special #pcard .x,#pv.special #pcard #pc .typed.typing::after{color:#b3243f}
+@media (max-width:600px){#pv.special #pcard::before{letter-spacing:2px}}
+
+/* ===== MÀN NHẬP MẬT KHẨU ===== */
+#pwm .paper.pw input{
+    display:block;width:100%;max-width:220px;margin:14px auto 12px;padding:10px 14px;
+    text-align:center;letter-spacing:.5em;font:inherit;font-size:26px;color:#3b2a1d;
+    background:#fffdf5;border:1px solid #c9a24a;border-radius:8px;outline:none;
+}
+#pwm .paper.pw input:focus{box-shadow:0 0 0 3px rgba(201,162,74,.4)}
+#pwm .paper.pw #pwb{
+    padding:10px 28px;border-radius:30px;border:1px solid #9b2c2c;background:#9b2c2c;color:#fff;font-size:19px;
+}
+#pwm .paper.pw #pwb:hover{background:#b83a3a}
+#pwm #pwe{min-height:1.5em;color:#9b2c2c;font-size:18px;font-style:italic}
+#pwm .paper.shake{animation:pwShake .45s}
+@keyframes pwShake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
