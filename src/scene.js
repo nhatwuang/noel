@@ -14,45 +14,44 @@ dropEverySec:30,
 dropInterval:0.25,
 totalPhotos:72};
 /* src: path such as "images/memories/01.jpg"; null = placeholder */
-const PHOTOS=[
- {id:1,src:"images/01.jpg",caption:"Our first trip",floatingSpeed:.12,scale:1,attachToTree:true},
- {id:2,src:"images/02.jpg",caption:"Sunday coffee",floatingSpeed:.09,scale:1,attachToTree:true},
- {id:3,src:"images/03.jpg",caption:"That summer night",floatingSpeed:.14,scale:1.1,attachToTree:true},
- {id:4,src:"images/04.jpg",caption:"Laughing together",floatingSpeed:.1,scale:.9,attachToTree:true},
- {id:5,src:"images/05.jpg",caption:"A quiet walk",floatingSpeed:.08,scale:1,attachToTree:true},
- {id:6,src:"images/06.jpg",caption:"Birthday cake",floatingSpeed:.13,scale:1,attachToTree:true},
- {id:7,src:"images/07.jpg",caption:"Golden hour",floatingSpeed:.11,scale:1.05,attachToTree:true},
- {id:8,src:"images/08.jpg",caption:"Home",floatingSpeed:.07,scale:1,attachToTree:true},
- {id:9,src:"images/09.jpg",caption:"A little snow",floatingSpeed:.1,scale:1,attachToTree:true},
- {id:10,src:"images/10.jpg",caption:"Sunset",floatingSpeed:.09,scale:1.1,attachToTree:true},
- {id:11,src:"images/11.jpg",caption:"Winter wonderland",floatingSpeed:.12,scale:1,attachToTree:true},
- {id:12,src:"images/12.jpg",caption:"Our first trip",floatingSpeed:.12,scale:1,attachToTree:true},
- {id:13,src:"images/13.jpg",caption:"Sunday coffee",floatingSpeed:.09,scale:1,attachToTree:true},
- {id:14,src:"images/14.jpg",caption:"That summer night",floatingSpeed:.14,scale:1.1,attachToTree:true},
- {id:15,src:"images/15.jpg",caption:"Laughing together",floatingSpeed:.1,scale:.9,attachToTree:true},
- {id:16,src:"images/16.jpg",caption:"A quiet walk",floatingSpeed:.08,scale:1,attachToTree:true},
- {id:17,src:"images/17.jpg",caption:"Birthday cake",floatingSpeed:.13,scale:1,attachToTree:true},
- {id:18,src:"images/18.jpg",caption:"Golden hour",floatingSpeed:.11,scale:1.05,attachToTree:true},
- {id:19,src:"images/19.jpg",caption:"Home",floatingSpeed:.07,scale:1,attachToTree:true},
- {id:20,src:"images/20.jpg",caption:"A little snow",floatingSpeed:.1,scale:1,attachToTree:true},
- {id:21,src:"images/21.jpg",caption:"Sunset",floatingSpeed:.09,scale:1.1,attachToTree:true},
- {id:22,src:"images/22.jpg",caption:"Winter wonderland",floatingSpeed:.12,scale:1,attachToTree:true}, 
- {id:23,src:"images/23.jpg",caption:"Our first trip",floatingSpeed:.12,scale:1,attachToTree:true},
- {id:24,src:"images/24.jpg",caption:"Sunday coffee",floatingSpeed:.09,scale:1,attachToTree:true},
- {id:25,src:"images/25.jpg",caption:"That summer night",floatingSpeed:.14,scale:1.1,attachToTree:true},
- {id:26,src:"images/26.jpg",caption:"Laughing together",floatingSpeed:.1,scale:.9,attachToTree:true},
- {id:27,src:"images/27.jpg",caption:"A quiet walk",floatingSpeed:.08,scale:1,attachToTree:true},
- {id:28,src:"images/28.jpg",caption:"Birthday cake",floatingSpeed:.13,scale:1,attachToTree:true},
- {id:29,src:"images/29.jpg",caption:"Golden hour",floatingSpeed:.11,scale:1.05,attachToTree:true},
- {id:30,src:"images/30.jpg",caption:"Home",floatingSpeed:.07,scale:1,attachToTree:true},
- {id:31,src:"images/31.jpg",caption:"A little snow",floatingSpeed:.1,scale:1,attachToTree:true},
- {id:32,src:"images/32.jpg",caption:"Sunset",floatingSpeed:.09,scale:1.1,attachToTree:true},
- {id:33,src:"images/33.jpg",caption:"Winter wonderland",floatingSpeed:.12,scale:1,attachToTree:true}, 
- {id:34,src:"images/34.jpg",caption:"Our first trip",floatingSpeed:.12,scale:1,attachToTree:true},
- {id:35,src:"images/35.jpg",caption:"Sunday coffee",floatingSpeed:.09,scale:1,attachToTree:true},
- {id:36,src:"images/36.jpg",caption:"That summer night",floatingSpeed:.14,scale:1.1,attachToTree:true},  ];
-
-
+const PHOTOS = [
+ {id:1,src:import.meta.env.BASE_URL+"images/01.jpg",caption:"Our first trip",floatingSpeed:.12,scale:1,attachToTree:true},
+ {id:2,src:import.meta.env.BASE_URL+"images/02.jpg",caption:"Sunday coffee",floatingSpeed:.09,scale:1,attachToTree:true},
+ {id:3,src:import.meta.env.BASE_URL+"images/03.jpg",caption:"That summer night",floatingSpeed:.14,scale:1.1,attachToTree:true},
+ {id:4,src:import.meta.env.BASE_URL+"images/04.jpg",caption:"Laughing together",floatingSpeed:.1,scale:.9,attachToTree:true},
+ {id:5,src:import.meta.env.BASE_URL+"images/05.jpg",caption:"A quiet walk",floatingSpeed:.08,scale:1,attachToTree:true},
+ {id:6,src:import.meta.env.BASE_URL+"images/06.jpg",caption:"Birthday cake",floatingSpeed:.13,scale:1,attachToTree:true},
+ {id:7,src:import.meta.env.BASE_URL+"images/07.jpg",caption:"Golden hour",floatingSpeed:.11,scale:1.05,attachToTree:true},
+ {id:8,src:import.meta.env.BASE_URL+"images/08.jpg",caption:"Home",floatingSpeed:.07,scale:1,attachToTree:true},
+ {id:9,src:import.meta.env.BASE_URL+"images/09.jpg",caption:"A little snow",floatingSpeed:.1,scale:1,attachToTree:true},
+ {id:10,src:import.meta.env.BASE_URL+"images/10.jpg",caption:"Sunset",floatingSpeed:.09,scale:1.1,attachToTree:true},
+ {id:11,src:import.meta.env.BASE_URL+"images/11.jpg",caption:"Winter wonderland",floatingSpeed:.12,scale:1,attachToTree:true},
+ {id:12,src:import.meta.env.BASE_URL+"images/12.jpg",caption:"Our first trip",floatingSpeed:.12,scale:1,attachToTree:true},
+ {id:13,src:import.meta.env.BASE_URL+"images/13.jpg",caption:"Sunday coffee",floatingSpeed:.09,scale:1,attachToTree:true},
+ {id:14,src:import.meta.env.BASE_URL+"images/14.jpg",caption:"That summer night",floatingSpeed:.14,scale:1.1,attachToTree:true},
+ {id:15,src:import.meta.env.BASE_URL+"images/15.jpg",caption:"Laughing together",floatingSpeed:.1,scale:.9,attachToTree:true},
+ {id:16,src:import.meta.env.BASE_URL+"images/16.jpg",caption:"A quiet walk",floatingSpeed:.08,scale:1,attachToTree:true},
+ {id:17,src:import.meta.env.BASE_URL+"images/17.jpg",caption:"Birthday cake",floatingSpeed:.13,scale:1,attachToTree:true},
+ {id:18,src:import.meta.env.BASE_URL+"images/18.jpg",caption:"Golden hour",floatingSpeed:.11,scale:1.05,attachToTree:true},
+ {id:19,src:import.meta.env.BASE_URL+"images/19.jpg",caption:"Home",floatingSpeed:.07,scale:1,attachToTree:true},
+ {id:20,src:import.meta.env.BASE_URL+"images/20.jpg",caption:"A little snow",floatingSpeed:.1,scale:1,attachToTree:true},
+ {id:21,src:import.meta.env.BASE_URL+"images/21.jpg",caption:"Sunset",floatingSpeed:.09,scale:1.1,attachToTree:true},
+ {id:22,src:import.meta.env.BASE_URL+"images/22.jpg",caption:"Winter wonderland",floatingSpeed:.12,scale:1,attachToTree:true}, 
+ {id:23,src:import.meta.env.BASE_URL+"images/23.jpg",caption:"Our first trip",floatingSpeed:.12,scale:1,attachToTree:true},
+ {id:24,src:import.meta.env.BASE_URL+"images/24.jpg",caption:"Sunday coffee",floatingSpeed:.09,scale:1,attachToTree:true},
+ {id:25,src:import.meta.env.BASE_URL+"images/25.jpg",caption:"That summer night",floatingSpeed:.14,scale:1.1,attachToTree:true},
+ {id:26,src:import.meta.env.BASE_URL+"images/26.jpg",caption:"Laughing together",floatingSpeed:.1,scale:.9,attachToTree:true},
+ {id:27,src:import.meta.env.BASE_URL+"images/27.jpg",caption:"A quiet walk",floatingSpeed:.08,scale:1,attachToTree:true},
+ {id:28,src:import.meta.env.BASE_URL+"images/28.jpg",caption:"Birthday cake",floatingSpeed:.13,scale:1,attachToTree:true},
+ {id:29,src:import.meta.env.BASE_URL+"images/29.jpg",caption:"Golden hour",floatingSpeed:.11,scale:1.05,attachToTree:true},
+ {id:30,src:import.meta.env.BASE_URL+"images/30.jpg",caption:"Home",floatingSpeed:.07,scale:1,attachToTree:true},
+ {id:31,src:import.meta.env.BASE_URL+"images/31.jpg",caption:"A little snow",floatingSpeed:.1,scale:1,attachToTree:true},
+ {id:32,src:import.meta.env.BASE_URL+"images/32.jpg",caption:"Sunset",floatingSpeed:.09,scale:1.1,attachToTree:true},
+ {id:33,src:import.meta.env.BASE_URL+"images/33.jpg",caption:"Winter wonderland",floatingSpeed:.12,scale:1,attachToTree:true}, 
+ {id:34,src:import.meta.env.BASE_URL+"images/34.jpg",caption:"Our first trip",floatingSpeed:.12,scale:1,attachToTree:true},
+ {id:35,src:import.meta.env.BASE_URL+"images/35.jpg",caption:"Sunday coffee",floatingSpeed:.09,scale:1,attachToTree:true},
+ {id:36,src:import.meta.env.BASE_URL+"images/36.jpg",caption:"That summer night",floatingSpeed:.14,scale:1.1,attachToTree:true}, 
+]
 
 const MEMBERS = [
   { name: 'Lê Thị Hiền Anh', wish: 'Chúc bạn một mùa Giáng Sinh an lành, hạnh phúc và luôn tràn ngập tiếng cười!' },
@@ -354,10 +353,10 @@ const SPECIAL = {
     photoId: 20,          // ảnh số 20 trong PHOTOS
     password: "1805",
     pages: [              // mỗi trang = 1 ảnh + 1 đoạn thư; tự chuyển trang
-        { src: "images/20.jpg", text: `Gửi Khánh Nhi,\n\nGiáng Sinh năm nay, anh muốn dành riêng một góc nhỏ trong khu vườn tuyết này cho bạn. ❄️` },
-        { src: "images/20-1.jpg", text: `Đây là món quà tinh thần anh chuẩn bị riêng tặng bạn. Hy vọng bạn sẽ thích nó. Và anh còn món quà anh muốn tặng bạn vào ngày noel, anh sẽ gửi bạn vào ngày noel năm nay nhé. ` },
-        { src: "images/20-2.jpg", text: `Mong năm tới bạn có thật nhiều bình yên, thật nhiều may mắn, và mọi điều bạn ước đều thành sự thật. Chúc bạn một mùa Giáng Sinh an lành và hạnh phúc. Qua năm mong rằng việc thực tập sẽ nhẹ nhàng, thuận lợi với bạn.` },
-        { src: "images/20-3.jpg", text: `Merry Christmas, Khánh Nhi! 🎄\n\n${CFG.senderName}` }
+        {  src: import.meta.env.BASE_URL + "images/20.jpg",text: `Gửi Khánh Nhi,\n\nGiáng Sinh năm nay, anh muốn dành riêng một góc nhỏ trong khu vườn tuyết này cho bạn. ❄️` },
+        { src: import.meta.env.BASE_URL + "images/20-1.jpg", text: `Đây là món quà tinh thần anh chuẩn bị riêng tặng bạn. Hy vọng bạn sẽ thích nó. Và anh còn món quà anh muốn tặng bạn vào ngày noel, anh sẽ gửi bạn vào ngày noel năm nay nhé. ` },
+        { src: import.meta.env.BASE_URL + "images/20-2.jpg", text: `Mong năm tới bạn có thật nhiều bình yên, thật nhiều may mắn, và mọi điều bạn ước đều thành sự thật. Chúc bạn một mùa Giáng Sinh an lành và hạnh phúc. Qua năm mong rằng việc thực tập sẽ nhẹ nhàng, thuận lợi với bạn.` },
+        { src: import.meta.env.BASE_URL + "images/20-3.jpg", text: `Merry Christmas, Khánh Nhi! 🎄\n\n${CFG.senderName}` }
     ]
 };
 
@@ -566,7 +565,19 @@ function setMusic(on) {
   }
 }
 const sfx=f=>{if(!ac||!musicOn)return;const t=ac.currentTime;tone(f,t,.9,.2);tone(f*1.5,t+.1,.9,.14)};
-$('bm').onclick=()=>setMusic(!musicOn);$('vol').oninput=e=>{if(master)master.gain.value=+e.target.value*.5};bgMusic.volume = Number($('vol').value) * 0.5;
+$('bm').onclick = () => setMusic(!musicOn);
+
+$('vol').oninput = e => {
+    const volume = Number(e.target.value) * 0.5;
+
+    if (master) {
+        master.gain.value = volume;
+    }
+
+    bgMusic.volume = volume;
+};
+
+bgMusic.volume = Number($('vol').value) * 0.5;
 const flyTo=(p,t)=>{ctl.autoRotate=false;goal={p,t,k:0}};
 $('br').onclick=()=>{flyTo(HOME.p.clone(),HOME.t.clone());ctl.autoRotate=true};
 $('bf').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
