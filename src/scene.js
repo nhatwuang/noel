@@ -353,10 +353,19 @@ const SPECIAL = {
     photoId: 20,          // ảnh số 20 trong PHOTOS
     password: "1805",
     pages: [              // mỗi trang = 1 ảnh + 1 đoạn thư; tự chuyển trang
-        {  src: import.meta.env.BASE_URL + "images/20.jpg",text: `Gửi Khánh Nhi,\n\nGiáng Sinh năm nay, anh muốn dành riêng một góc nhỏ trong khu vườn tuyết này cho bạn. ❄️` },
-        { src: import.meta.env.BASE_URL + "images/20-1.jpg", text: `Đây là món quà tinh thần anh chuẩn bị riêng tặng bạn. Hy vọng bạn sẽ thích nó. Và anh còn món quà anh muốn tặng bạn vào ngày noel, anh sẽ gửi bạn vào ngày noel năm nay nhé. ` },
-        { src: import.meta.env.BASE_URL + "images/20-2.jpg", text: `Mong năm tới bạn có thật nhiều bình yên, thật nhiều may mắn, và mọi điều bạn ước đều thành sự thật. Chúc bạn một mùa Giáng Sinh an lành và hạnh phúc. Qua năm mong rằng việc thực tập sẽ nhẹ nhàng, thuận lợi với bạn.` },
-        { src: import.meta.env.BASE_URL + "images/20-3.jpg", text: `Merry Christmas, Khánh Nhi! 🎄\n\n${CFG.senderName}` }
+        {  src: import.meta.env.BASE_URL + "images/20.jpg",text: `Gửi Khánh Nhi,\n\nGiáng Sinh năm nay, anh muốn dành riêng một góc nhỏ trong khu vườn tuyết này cho bạn. 
+Anh muốn tạo ra một điều gì đó thật đặc biệt, để khi bạn mở nó ra, bạn có thể cảm nhận được rằng có một người đã nghĩ về bạn.
+\nHy vọng bạn sẽ mỉm cười khi nhìn thấy nơi này.` },
+        { src: import.meta.env.BASE_URL + "images/20-1.jpg", text: `Anh không biết phải nói thế nào cho thật hay, chỉ biết rằng anh luôn cảm thấy vui khi nhìn thấy nụ cười của bạn.
+\nĐây là món quà tinh thần anh muốn dành riêng cho bạn. Và thật ra, anh vẫn còn một món quà khác đang chờ đến Giáng Sinh để được trao tận tay bạn.
+\nMong rằng bạn sẽ thích cả hai món quà này.` },
+        { src: import.meta.env.BASE_URL + "images/20-2.jpg", text: `Mong bạn luôn có đủ sức khỏe, bình yên trong tâm hồn, gặp được những người chân thành và có thật nhiều lý do để mỉm cười.
+Đặc biệt, mong rằng chặng đường thực tập sắp tới của bạn sẽ thật thuận lợi. Dù có khó khăn hay áp lực, hãy tin rằng bạn có thể làm tốt hơn những gì mình nghĩ.
+Bạn xứng đáng với những điều tốt đẹp, không chỉ trong mùa Giáng Sinh mà còn trong tất cả những ngày bình thường sau này.` },
+        { src: import.meta.env.BASE_URL + "images/20-3.jpg", text: `Merry Christmas, Khánh Nhi! 🎄\n
+Nếu có thể gửi một điều ước đến ông già Noel, anh sẽ ước rằng nụ cười ấy sẽ luôn ở trên môi bạn.
+\nChúc bạn một mùa Giáng Sinh thật ấm áp!
+            \nFrom: Một người luôn mong được nhìn thấy bạn cười.` }
     ]
 };
 
