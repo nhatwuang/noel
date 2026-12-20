@@ -3,7 +3,7 @@
 
 /* ===== CONFIG ===== */
 const PUZZLE = {
-    src: 'images/20-3.jpg',   // ảnh dùng để ghép
+    src: import.meta.env.BASE_URL + 'images/20-3.jpg',   // ảnh dùng để ghép
     size: 3,                  // 3 = lưới 3x3 (đổi 4 nếu muốn khó hơn)
     title: 'Ghép ảnh nào!',
     hint: 'Chạm vào hai mảnh để đổi chỗ, ghép lại thành bức ảnh nhé.',
@@ -106,6 +106,7 @@ export function createExtras({ scene, cam, GT, MEMBERS, mobile, R, Y, burst, sfx
             $('pzt').textContent = PUZZLE.winTitle;
             setMsg(PUZZLE.winText);
             burst(new THREE.Vector3(0, 9, 0), 40, 3.5, 1.6);
+            document.dispatchEvent(new CustomEvent('puzzle-win', { detail: { url: state.url } }));
             sfx(1175);
         }
         render();
@@ -193,7 +194,7 @@ export function createExtras({ scene, cam, GT, MEMBERS, mobile, R, Y, burst, sfx
     }
 
     const tmpV = new THREE.Vector3();
-    function nameFirework(label) {
+    function nameFirework(label, opts) {
         const f = pool.find(f => !f.on);
         if (!f) return;
         if (!label) {
@@ -218,7 +219,7 @@ export function createExtras({ scene, cam, GT, MEMBERS, mobile, R, Y, burst, sfx
             f.off[i * 3 + 2] = s * Math.sin(a) * len;
         }
 
-        if (NAME_FW.faceBoard) {
+        if (NAME_FW.faceBoard && !(opts && opts.faceCamera)) {
             // chữ nằm phía sau cây, mặt chữ quay về phía bảng (nhìn từ bảng sẽ đọc đúng)
             f.r.set(1, 0, 0);
             const side = Math.random() < .5 ? -1 : 1;

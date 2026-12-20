@@ -1,4 +1,6 @@
+import { createEffects } from './effects.js';
 import { createExtras } from './extras.js';
+import { createInteract } from './interact.js';
 // Three.js scene and interactions. Personal content is configured in CFG and PHOTOS below.
 export function initChristmasWorld() {
 /* ===== CONFIG: edit all personal content here ===== */
@@ -203,7 +205,7 @@ lamp(-2.4,11);lamp(2.4,15);lamp(-2.4,19);
  x.font='italic 34px Georgia';x.fillText('Dành riêng cho',256,70);x.fillStyle='#f6c85f';let fs=70;x.font='italic '+fs+'px Georgia';while(x.measureText(CFG.recipientName).width>440&&fs>24){fs-=4;x.font='italic '+fs+'px Georgia'}x.fillText(CFG.recipientName,256,150);x.fillStyle='#fbf1d9';x.font='italic 26px Georgia';x.fillText('Thế giới nhỏ này là của bạn đêm nay.',256,215);
  const t=new THREE.CanvasTexture(c);t.anisotropy=4;const bd=new THREE.Mesh(new THREE.PlaneGeometry(3,1.5),new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.3}));bd.position.set(0,1.85,.1);g.add(bd);
  const bk=new THREE.Mesh(new THREE.BoxGeometry(3.1,1.6,.1),mat(0x4a2e1a));bk.position.set(0,1.85,0);g.add(bk);const sg=glow(0xffc86a,4,.15);sg.position.set(0,1.8,.8);g.add(sg);scene.add(g)}
-{const g=new THREE.Group();g.position.set(-5,0,8);[[.7,.7],[.5,1.6],[.34,2.3]].forEach(([r,y])=>{const s=new THREE.Mesh(new THREE.SphereGeometry(r,32,32),mat(0xdde6f5,.02));s.position.y=y;g.add(s)});const n=new THREE.Mesh(new THREE.ConeGeometry(.07,.4,6),mat(0xff7a1a));n.position.set(0,2.3,.34);n.rotation.x=Math.PI/2;g.add(n);[1.75,1.6,1.45].forEach(y=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.05,8,8),mat(0x111111));b.position.set(0,y,.49);g.add(b)});[.12,-.12].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.04,8,8),mat(0x111111));e.position.set(x,2.38,.32);g.add(e)});[1,-1].forEach(s=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.9,6),mat(0x4a2e1a));a.position.set(.7*s,1.65,0);a.rotation.z=-s;g.add(a)});const sc=new THREE.Mesh(new THREE.TorusGeometry(.36,.07,8,16),mat(0xc0242b));sc.position.y=1.95;sc.rotation.x=Math.PI/2;g.add(sc);scene.add(g)}
+{const g=new THREE.Group();g.position.set(-5,0,8);[[.7,.7],[.5,1.6],[.34,2.3]].forEach(([r,y])=>{const s=new THREE.Mesh(new THREE.SphereGeometry(r,32,32),mat(0xdde6f5,.02));s.position.y=y;g.add(s)});const n=new THREE.Mesh(new THREE.ConeGeometry(.07,.4,6),mat(0xff7a1a));n.position.set(0,2.3,.34);n.rotation.x=Math.PI/2;g.add(n);[1.75,1.6,1.45].forEach(y=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.05,8,8),mat(0x111111));b.position.set(0,y,.49);g.add(b)});[.12,-.12].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.04,8,8),mat(0x111111));e.position.set(x,2.38,.32);g.add(e)});[1,-1].forEach(s=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.9,6),mat(0x4a2e1a));a.position.set(.7*s,1.65,0);a.rotation.z=-s;g.add(a)});const sc=new THREE.Mesh(new THREE.TorusGeometry(.36,.07,8,16),mat(0xc0242b));sc.position.y=1.95;sc.rotation.x=Math.PI/2;g.add(sc);scene.add(g);window.snowmanG=g}
 
 const lw=(x,y,z,w,h,d,m)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);return b};
 const caneTex=cvTex(64,8,(g,w,h)=>{g.fillStyle='#f6f6f6';g.fillRect(0,0,w,h);g.fillStyle='#c0242b';g.fillRect(0,0,w/2,h)},[10,1]);
@@ -339,14 +341,18 @@ const ray=e=>{mv.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);rc.set
 function hit(e){ray(e);const h=rc.intersectObjects(photos.filter(p=>p.visible).map(p=>p.userData.m),false)[0];if(h)return{photo:h.object.userData.photo};
  const gh=rc.intersectObjects(gifts,true)[0];if(gh){let o=gh.object;while(o&&!o.userData.gift)o=o.parent;if(o)return{gift:o}}return null}
 const el=renderer.domElement;
+let starPulse=0;
+const FX=createInteract({scene,cam,renderer,$,R,burst,sfx:f=>sfx(f),tree,santa,train,star,mobile,onStar:()=>{starPulse=1}});
+const FE=createEffects({scene,cam,renderer,ctl,$,R,burst,sfx:f=>sfx(f),glow,GT,tree,star,LI,NL,lcol,bells,gh,mobile,closeAll:()=>closeAll(),snowman:()=>window.snowmanG});
 el.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};idle=0});
 el.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<7)pick(e);down=null});
-el.addEventListener('pointermove',e=>{if(down)return;const h=hit(e);photos.forEach(p=>p.userData.hovering=false);gifts.forEach(g=>g.userData.hov=false);if(h&&h.photo)h.photo.userData.hovering=true;if(h&&h.gift)h.gift.userData.hov=true;el.style.cursor=h?'pointer':'grab'});
+el.addEventListener('pointermove',e=>{if(down)return;const h=hit(e);photos.forEach(p=>p.userData.hovering=false);gifts.forEach(g=>g.userData.hov=false);if(h&&h.photo)h.photo.userData.hovering=true;if(h&&h.gift)h.gift.userData.hov=true;el.style.cursor=h?'pointer':'grab';FX.move(e,h)});
 
 
 let letterTimer = null;
 let pageTimer = null;
 let unlocked = false;
+let specialSeen = false;
 
 /* ===== PHẦN RIÊNG CHO KHÁNH NHI (sửa nội dung & ảnh ở đây) ===== */
 const SPECIAL = {
@@ -382,6 +388,7 @@ function showLetter(pages, special) {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     pv.classList.toggle('special', !!special);
+    FE.petals(!!special);
 
     // Chữ ẩn dài nhất giữ chỗ để khung không bị giãn khi gõ
     const longest = pages.reduce((a, p) => p.text.length > a.length ? p.text : a, '');
@@ -488,7 +495,7 @@ function askPassword(onOk) {
 
 function pick(e) {
     const h = hit(e);
-    if (!h) return;
+   if (!h) { if (FE.tap(e)) return; FX.tap(e); return; }
 
     if (h.photo) {
         const u = h.photo.userData;
@@ -508,9 +515,12 @@ function pick(e) {
         // Ảnh của Khánh Nhi: cần mật khẩu, thiệp riêng nhiều trang
 if (u.cfg.member && u.cfg.member.name.includes('Khánh Nhi')) {
             const pages = SPECIAL.pages.map((p, k) => ({ ...p, src: p.src || (k === 0 ? src : SPECIAL.pages[0].src || src) }));
-            if (unlocked) showLetter(pages, true);
+            if (unlocked) { specialSeen = true; showLetter(pages, true); }
             else askPassword(() => {
                 burst(h.photo.position.clone(), 30, 3, 1.2);
+                EX.nameFirework('Khánh Nhi', { faceCamera: true });
+                FE.confetti(h.photo.position.clone());
+                specialSeen = true;
                 showLetter(pages, true);
             });
             return;
@@ -531,7 +541,7 @@ ${CFG.senderName}`;
         const d = g.userData;
 
         d.open = 1;
-        burst(g.position.clone().setY(1.2), 24, 2.2, 1);
+        FE.confetti(g.position.clone().setY(1.2));
         sfx(880);
         dim = .6;
 
@@ -545,7 +555,7 @@ ${CFG.senderName}`;
 }
 
 
-function closeAll(){clearInterval(letterTimer);letterTimer=null;clearTimeout(pageTimer);document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'));if(viewing){viewing.userData.state=viewing.userData.prev;viewing=null}gifts.forEach(g=>g.userData.open=0);dim=0}
+function closeAll(){FE.petals(false);if(specialSeen){specialSeen=false;setTimeout(()=>EX.nameFirework('Khánh Nhi',{faceCamera:true}),700)}clearInterval(letterTimer);letterTimer=null;clearTimeout(pageTimer);document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'));if(viewing){viewing.userData.state=viewing.userData.prev;viewing=null}gifts.forEach(g=>g.userData.open=0);dim=0}
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{e.stopPropagation();closeAll()});
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('pointerdown',e=>{if(e.target===m)closeAll()}));
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
@@ -592,25 +602,25 @@ $('br').onclick=()=>{flyTo(HOME.p.clone(),HOME.t.clone());ctl.autoRotate=true};
 $('bf').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
 $('bl').onclick=()=>{flyTo(new THREE.Vector3(0,7,19),new THREE.Vector3(0,5,0));dim=.7;sfx(523);burst(new THREE.Vector3(0,9,0),30,3,1.4);setTimeout(()=>$('lm').classList.add('on'),700)};
 let started=false,tStart=0;
-$('enter').onclick=()=>{started=true;tStart=T;if(CFG.musicEnabled)setMusic(true);$('intro').classList.add('out');setTimeout(()=>$('intro').remove(),1300);$('ui').style.display='flex';$('hint').style.opacity=1;setTimeout(()=>$('hint').style.opacity=0,9000);EX.start(T)};
+$('enter').onclick=()=>{started=true;tStart=T;if(CFG.musicEnabled)setMusic(true);$('intro').classList.add('out');setTimeout(()=>$('intro').remove(),1300);$('ui').style.display='flex';$('hint').style.opacity=1;setTimeout(()=>$('hint').style.opacity=0,9000);EX.start(T);FE.start()};
 
 /* loop */
 let T=0,last=performance.now(),prevSx=-99;const SP=CFG.dropEverySec,tmp=new THREE.Vector3(),bagW=new THREE.Vector3();
 function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;T+=dt;
  idle+=dt;if(!ctl.autoRotate&&idle>10&&!document.querySelector('.modal.on')&&!goal)ctl.autoRotate=true;
  if(goal){cam.position.lerp(goal.p,.05);ctl.target.lerp(goal.t,.05);goal.k+=dt;if(goal.k>2)goal=null}
- ctl.update();
+ctl.update();FX.update(dt);FE.update(dt);
  amb.intensity+=((dim?.6*(1-.55*dim):.6)-amb.intensity)*.08;if(bloom)bloom.strength+=((dim?.2:.32)-bloom.strength)*.08;
- stars.material.opacity=.75+.25*Math.sin(T*2.3);glit.material.opacity=.45+.45*Math.sin(T*3);star.rotation.y=T;star.scale.setScalar(1+.08*Math.sin(T*3));
- for(let i=0;i<NL;i++){const s=.55+.55*Math.abs(Math.sin(T*1.6+lph[i]));D.position.set(...lpos[i]);D.scale.setScalar(s);D.updateMatrix();LI.setMatrixAt(i,D.matrix)}LI.instanceMatrix.needsUpdate=true;
+ stars.material.opacity=.75+.25*Math.sin(T*2.3);glit.material.opacity=.45+.45*Math.sin(T*3);star.rotation.y=T;starPulse*=Math.exp(-dt*1.5);star.scale.setScalar(1+.08*Math.sin(T*3)+starPulse);
+ for(let i=0;i<NL;i++){const s=(.55+.55*Math.abs(Math.sin(T*1.6+lph[i])))*(1+FX.wave(lpos[i][1]))*FE.lightMul(i);D.position.set(...lpos[i]);D.scale.setScalar(s);D.updateMatrix();LI.setMatrixAt(i,D.matrix)}LI.instanceMatrix.needsUpdate=true;
  D.scale.setScalar(1);treeL.intensity=1.4+.25*Math.sin(T*1.7);spark.rotation.y=T*.03;spark.position.y=Math.sin(T*.4)*.5;
- const pa=snG.attributes.position.array;for(let i=0;i<SN;i++){pa[i*3+1]-=snV[i]*dt;pa[i*3]+=Math.sin(T+i)*.25*dt;if(pa[i*3+1]<0)pa[i*3+1]=34}snG.attributes.position.needsUpdate=true;
+ const pa=snG.attributes.position.array;for(let i=0;i<SN;i++){pa[i*3+1]-=snV[i]*dt*(1+FX.gust*1.5);pa[i*3]+=(Math.sin(T+i)*.25+FX.wind*9)*dt;if(pa[i*3]>40)pa[i*3]-=80;else if(pa[i*3]<-40)pa[i*3]+=80;if(pa[i*3+1]<0)pa[i*3+1]=34}snG.attributes.position.needsUpdate=true;
  smoke.forEach(s=>{const u=s.userData,k=(T*.13+u.ph)%1;s.position.set(u.b.x+Math.sin(k*6+u.ph*9)*.4+k*1.5,u.b.y+k*4.5,u.b.z);s.scale.setScalar(.6+k*2.4);s.material.opacity=.4*(1-k)*Math.min(1,k*6)});
  train.forEach((g,i)=>{const u=T*.09-i*.1,[x,z]=tp(u),dx=-TA*Math.sin(u),dz=TB*Math.cos(u);g.position.set(x,.2,z);g.rotation.y=Math.atan2(-dz,dx);g.userData.w.forEach(w=>w.rotation.z=-T*8);if(!i&&Math.random()<.25)burst(tmp.set(x,2.2,z),1,.6,.9)});
  birds.forEach((g,i)=>{const u=g.userData;u.a+=u.sp*dt;g.position.set(u.r*Math.cos(u.a),u.y+Math.sin(T+i)*.4,u.r*Math.sin(u.a));g.rotation.y=-u.a;const f=Math.sin(T*10+i)*.7;u.ws[0].rotation.z=f;u.ws[1].rotation.z=-f});
- bells.forEach((b,i)=>b.rotation.z=Math.sin(T*2.2+i)*.25);
+ bells.forEach((b,i)=>b.rotation.z=Math.sin(T*2.2+i)*.25+FE.bellSwing(b));
  const ph=((T-tStart+SP*.31)%SP)/SP,sx=-38+ph*76;
- santa.position.set(sx,14+Math.sin(ph*Math.PI)*4,-10+Math.sin(ph*6.28)*3);santa.rotation.z=Math.cos(ph*Math.PI)*-.18;
+santa.position.set(sx,14+Math.sin(ph*Math.PI)*4,-10+Math.sin(ph*6.28)*3);santa.position.y+=FX.santaHop;santa.rotation.z=Math.cos(ph*Math.PI)*-.18;
  deer.forEach((d,i)=>d.userData.l.forEach((l,j)=>l.rotation.z=Math.sin(T*9+i+(j%2)*3)*.6));
 if(started&&T>nextDrop){
     // Phun 3 ảnh trong mỗi đợt
