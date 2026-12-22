@@ -4,7 +4,7 @@ import { createInteract } from './interact.js';
 // Three.js scene and interactions. Personal content is configured in CFG and PHOTOS below.
 export function initChristmasWorld() {
 /* ===== CONFIG: edit all personal content here ===== */
-const CFG={recipientName:"Người Đặc Biệt",senderName:"Ông già Noel bí mật",
+const CFG={recipientName:"Những người Đặc Biệt",senderName:"Quang sẽ sáu múi ",
  welcomeTitle:"Chào mừng đến Xứ Sở Giáng Sinh",welcomeSubtitle:"Một thế giới phép màu nhỏ, được tạo ra dành riêng cho bạn.",
  christmasWish:"Chúc bạn một đêm tràn ngập ánh đèn, tiếng cười và mọi điều khiến bạn mỉm cười.",
  personalMessage:"Có những điều mình chưa bao giờ tìm được lúc thích hợp để nói: cảm ơn bạn vì đã là chính bạn, và vì từng ngày bạn đã làm cho tươi sáng hơn.",
